@@ -145,7 +145,7 @@ sed -i "s#_('Firmware Version'), (L\.isObject(boardinfo\.release) ? boardinfo\.r
                 ? boardinfo.release.description + ' / '\n \
                 : '') + (luciversion || '') + ' / ',\n \
             E('a', {\n \
-                href: 'https://github.com/laipeng668/openwrt-ci-roc/releases',\n \
+                href: 'https://github.com/2213473846/openwrt-ci-roc/releases',\n \
                 target: '_blank',\n \
                 rel: 'noopener noreferrer'\n \
                 }, [ 'Built by Roc $(date "+%Y-%m-%d %H:%M:%S")' ])\n \
@@ -192,13 +192,13 @@ git_sparse_clone() {
 
 # Aria2 & nginx & Go & DDNS & frp & UPnP & Wol
 rm -rf feeds/packages/lang/golang
-git_sparse_clone master https://github.com/laipeng668/packages lang/golang
-mv package/golang feeds/packages/lang/golang
+#git_sparse_clone master https://github.com/laipeng668/packages lang/golang
+#mv package/golang feeds/packages/lang/golang
 
 if package_enabled luci-app-aria2 aria2; then
   rm -rf feeds/packages/net/aria2
-  git_sparse_clone aria2 https://github.com/laipeng668/packages net/aria2
-  mv package/aria2 feeds/packages/net/aria2
+  #git_sparse_clone aria2 https://github.com/laipeng668/packages net/aria2
+  #mv package/aria2 feeds/packages/net/aria2
 fi
 if package_enabled ariang; then
   rm -rf feeds/packages/net/ariang
@@ -275,25 +275,18 @@ fi
 
 if package_enabled luci-theme-aurora luci-app-aurora-config; then
   rm -rf feeds/luci/themes/luci-theme-aurora
-  clone_repository https://github.com/eamonxg/luci-theme-aurora master feeds/luci/themes/luci-theme-aurora
+  #clone_repository https://github.com/eamonxg/luci-theme-aurora master feeds/luci/themes/luci-theme-aurora
 fi
 if package_enabled luci-app-aurora-config; then
   rm -rf feeds/luci/applications/luci-app-aurora-config
-  clone_repository https://github.com/eamonxg/luci-app-aurora-config master feeds/luci/applications/luci-app-aurora-config
+  #clone_repository https://github.com/eamonxg/luci-app-aurora-config master feeds/luci/applications/luci-app-aurora-config
 fi
 
-if package_enabled luci-app-openlist2 openlist2; then
-  clone_repository https://github.com/laipeng668/luci-app-openlist2 main package/openlist2
-fi
 
-if package_enabled luci-app-lucky lucky; then
-  clone_repository https://github.com/gdy666/luci-app-lucky main package/luci-app-lucky
-fi
 
-if package_enabled luci-app-wechatpush; then
-  rm -rf feeds/luci/applications/luci-app-wechatpush
-  clone_repository https://github.com/tty228/luci-app-wechatpush master package/luci-app-wechatpush
-fi
+
+
+
 
 if package_enabled luci-app-oaf open-app-filter; then
   rm -rf feeds/luci/applications/luci-app-appfilter feeds/packages/net/open-app-filter
@@ -314,22 +307,22 @@ fi
 if package_enabled luci-app-passwall luci-app-passwall2; then
   # 移除 OpenWrt Feeds 自带的核心库
   rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-libev,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,trojan-plus,tuic-client,v2ray-plugin,xray-plugin,geoview,shadow-tls}
-  clone_repository https://github.com/Openwrt-Passwall/openwrt-passwall-packages main package/passwall-packages
+  #clone_repository https://github.com/Openwrt-Passwall/openwrt-passwall-packages main package/passwall-packages
 fi
 
 if package_enabled luci-app-passwall; then
   rm -rf feeds/luci/applications/luci-app-passwall
-  clone_repository https://github.com/Openwrt-Passwall/openwrt-passwall main package/luci-app-passwall
+  #clone_repository https://github.com/Openwrt-Passwall/openwrt-passwall main package/luci-app-passwall
 fi
 
 if package_enabled luci-app-passwall2; then
   rm -rf feeds/luci/applications/luci-app-passwall2
-  clone_repository https://github.com/Openwrt-Passwall/openwrt-passwall2 main package/luci-app-passwall2
+  #clone_repository https://github.com/Openwrt-Passwall/openwrt-passwall2 main package/luci-app-passwall2
 fi
 
 if package_enabled luci-app-openclash; then
   rm -rf feeds/luci/applications/luci-app-openclash
-  clone_repository https://github.com/vernesong/OpenClash master package/luci-app-openclash
+  #clone_repository https://github.com/vernesong/OpenClash master package/luci-app-openclash
 fi
 
 # 清理 PassWall 的 chnlist 规则文件
